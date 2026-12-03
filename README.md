@@ -1,6 +1,6 @@
 # BaoScope
 
-Turn Baochip into its own logic analyser.
+Turn Baochip into its own logic analyser. AKA the poor man's oscilloscope. Happens when you need to implement audio but you actually don't have an oscillscope.
 
 Experimental on-chip digital signal capture and protocol verification for Baochip-1x using BIO. First application: diagnose silent MAX98357A I2S playback on BaoBAB.
 
