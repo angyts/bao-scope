@@ -1,0 +1,7 @@
+# Audio investigation stopping point — 2026-12-03
+
+User-reported final hardware listening tests: receiver i2s 16000, i2s 48000, lj 16000, lj 48000, i2s 8000, all peak 4096, all silent. No completion logs supplied for these five tests. Earlier speaker resistance approximately 9 ohms, supply stable, zero measured voltage across speaker terminals, SD_MODE reported mono, static linehold voltage probes at amplifier passed for DIN/LRCLK/BCLK. Exact probe voltages not supplied. Ordinary multimeter cannot establish class-D switching or dynamic signal integrity.
+
+Latest short 48 kHz simulations: both formats 512 rising/falling edges, completion, 16/16 PCM samples each, four silent frames followed by alternating +4096/-4096 stereo frames. Timing checker passed both; median BCLK 3071404 Hz, LRCLK 47991 Hz, no abnormal long periods. I2S minimum high/low 195.636/57.120 ns; LJ 195.636/62.832 ns. Full-length preamble not independently verified. Earlier physical BaoScope capture passed 8/8 PCM samples on original autonomous kernel.
+
+Decision: suspend further speculative I2S development. Preserve single-core production target and temporary observer. Resume only with new evidence, e.g. known-good amplifier, external waveform measurement or upstream advice. Suspected short/heating not explicitly resolved in transcript; disconnect power if abnormal heating and resolve before further powered tests. Amplifier defect not proven. Local Mac firmware, scripts and raw logs are not archived by this documentation commit. No firmware changes made here.
